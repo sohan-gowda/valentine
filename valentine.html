@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Sibron ❤️</title>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: 'Segoe UI', sans-serif;
+        background: linear-gradient(135deg, #ff9a9e, #fecfef);
+        height: 100vh;
+        overflow: hidden;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+    }
+
+    .card {
+        background: white;
+        padding: 40px;
+        border-radius: 20px;
+        box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        max-width: 420px;
+        position: relative;
+        z-index: 10;
+        animation: fadeIn 2s ease-in-out;
+    }
+
+    h1 {
+        color: #ff4d6d;
+        margin-bottom: 10px;
+    }
+
+    p {
+        color: #555;
+        font-size: 18px;
+        line-height: 1.5;
+    }
+
+    button {
+        margin-top: 20px;
+        padding: 12px 25px;
+        border: none;
+        border-radius: 30px;
+        background-color: #ff4d6d;
+        color: white;
+        font-size: 16px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        background-color: #e60039;
+        transform: scale(1.1);
+    }
+
+    .hidden-message {
+        margin-top: 20px;
+        font-size: 18px;
+        color: #ff3366;
+        display: none;
+        animation: fadeIn 1.5s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .heart {
+        position: absolute;
+        color: red;
+        animation: float 6s infinite linear;
+    }
+
+    @keyframes float {
+        from {
+            transform: translateY(100vh);
+            opacity: 1;
+        }
+        to {
+            transform: translateY(-10vh);
+            opacity: 0;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>For You, Sibron ❤️</h1>
+    <p>
+        I may not have said everything on Valentine’s Day…  
+        but my feelings didn’t wait for a date.  
+        They’ve been here, growing quietly,  
+        every single day.
+    </p>
+
+    <button onclick="showMessage()">Click This, Sibron 💌</button>
+
+    <div class="hidden-message" id="loveMessage">
+        I just want you to know…<br><br>
+        You mean more to me than I can put into words.<br>
+        I’m grateful for your smile, your kindness, and your presence in my life.<br><br>
+        Late or not — my heart is always yours. ❤️
+    </div>
+</div>
+
+<script>
+    function showMessage() {
+        document.getElementById("loveMessage").style.display = "block";
+    }
+
+    function createHeart() {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = (Math.random() * 20 + 15) + "px";
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 6000);
+    }
+
+    setInterval(createHeart, 400);
+</script>
+
+</body>
+</html>
